@@ -18,3 +18,7 @@
 /public/assets/
 /assets/vendor/
 ###< symfony/asset-mapper ###
+
+###> documentation ###
+/compréhension/_sources/node_modules/
+###< documentation ###

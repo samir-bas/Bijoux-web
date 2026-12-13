@@ -1,0 +1,49 @@
+{
+  "_description": "Référence unique de l'environnement Bijoux Web. Relevé sur le poste de référence le 2026-12-13. Toute mise à jour d'un outil doit être reportée ici.",
+  "php": {
+    "version": "8.5.8",
+    "thread_safe": false,
+    "dossier": "C:\\Php84",
+    "url": "https://downloads.php.net/~windows/releases/archives/php-8.5.8-nts-Win32-vs17-x64.zip",
+    "sha256_php_exe": "8153691C3349BEA2FBE349AD4D83F75F0C79F3EA045D1A0650D9BC45E55BDCCC",
+    "extensions_requises": ["ctype", "curl", "fileinfo", "iconv", "intl", "mbstring", "openssl", "sodium", "zip", "sqlsrv", "pdo_sqlsrv"]
+  },
+  "pilotes_sqlsrv": {
+    "version": "5.13.1",
+    "url": "https://github.com/microsoft/msphpsql/releases/download/v5.13.1/Windows_5.13.1RTW.zip",
+    "fichiers": {
+      "php_sqlsrv_85_nts_x64.dll": "CC31D3FA367A8144AAA353CB8369F25584136742F122F8B01538A97307611477",
+      "php_pdo_sqlsrv_85_nts_x64.dll": "143C144F0BD4DBD8141CE164F4EE18614B57A29980A9DE60998C5BB7B64D53FF"
+    }
+  },
+  "composer": {
+    "version": "2.8.12",
+    "dossier": "C:\\composer",
+    "url": "https://getcomposer.org/download/2.8.12/composer.phar",
+    "sha256": "F446EA719708BB85FCBF4EF18DEF5D0515F1F9B4D703F6D820C9C1656E10A2F2"
+  },
+  "symfony_cli": {
+    "version": "5.15.1",
+    "dossier": "C:\\symfony-cli",
+    "url": "https://github.com/symfony-cli/symfony-cli/releases/download/v5.15.1/symfony-cli_windows_amd64.zip"
+  },
+  "winget": [
+    { "nom": "Visual C++ Redistributable x64", "id": "Microsoft.VCRedist.2015+.x64", "version": "14.52.37029.0", "registre": "Microsoft Visual C\\+\\+ v14 Redistributable \\(x64\\)", "optionnel": false },
+    { "nom": "Git", "id": "Git.Git", "version": "2.49.0", "registre": null, "optionnel": false },
+    { "nom": "ODBC Driver 18 for SQL Server", "id": "Microsoft.msodbcsql.18", "version": "18.7.1.1", "registre": "Microsoft ODBC Driver 18 for SQL Server", "optionnel": false },
+    { "nom": "SQL Server Management Studio 22", "id": "Microsoft.SQLServerManagementStudio.22", "version": "22.12.1", "registre": "SQL Server Management Studio 22", "optionnel": true }
+  ],
+  "node": {
+    "version": "24.20.0",
+    "url": "https://nodejs.org/dist/v24.20.0/node-v24.20.0-x64.msi",
+    "optionnel": true
+  },
+  "sqlserver": {
+    "version": "17.0.1165.4",
+    "mise_a_jour": "KB5136058",
+    "edition": "Enterprise Developer Edition (64-bit)",
+    "instance": "MSSQLSERVER",
+    "collation": "French_CI_AS",
+    "mode_mixte": true
+  }
+}
