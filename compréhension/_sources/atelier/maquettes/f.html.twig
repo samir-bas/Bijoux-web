@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+{% block title %}Connexion — Bijoux{% endblock %}
+{% block body %}
+<div class="relative flex min-h-screen flex-col overflow-hidden bg-night px-4 py-6 sm:px-8">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_40rem_at_50%_0%,rgb(201_162_78/0.22),transparent_70%)]"></div>
+    <header class="relative">{{ include('maquettes/_marque.html.twig', { couleur: 'text-white' }) }}</header>
+    <main class="relative flex flex-1 items-center justify-center py-8">
+        <div class="w-full max-w-[25rem] rounded-2xl bg-white p-7 shadow-2xl shadow-black/40 sm:p-10">
+            <h1 class="text-2xl font-semibold tracking-tight text-stone-900">Se connecter</h1>
+            <p class="mt-1 mb-7 text-sm text-stone-500">Accédez à l’espace de votre boutique.</p>
+            {{ include('maquettes/_carte.html.twig') }}
+        </div>
+    </main>
+    <footer class="relative text-center text-sm text-white/70">Mot de passe oublié ? Voyez avec votre administrateur.</footer>
+</div>
+{% endblock %}

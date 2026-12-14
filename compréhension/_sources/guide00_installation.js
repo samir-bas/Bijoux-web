@@ -13,7 +13,7 @@ k.push(...cover({
   title: "Guide 00 — Installation de l'environnement",
   subtitle: "Tous les composants nécessaires au projet, installés pas à pas sur Windows 11",
   meta: [
-    ["Date", "13 décembre 2026"],
+    ["Date", "14 décembre 2026 (mise à jour)"],
     ["Objet", "Installer de zéro tout ce qu'il faut pour développer Bijoux Web"],
     ["Système visé", "Windows 11 (64 bits)"],
     ["Durée estimée", "1 h 30 environ sur un poste neuf (dont 30 à 45 min pour SQL Server)"],
@@ -85,6 +85,8 @@ k.push(
       ["9", "SQL Server Management Studio", "Conseillé", "22.12.1"],
       ["10", "ODBC Driver 18 for SQL Server", "Oui", "18.7.1.1"],
       ["11", "Pilotes PHP sqlsrv / pdo_sqlsrv", "Oui", "5.13.1"],
+      ["12", "Tailwind CSS v4 (dans le projet)", "Oui", "4.3.5"],
+      ["13", "Symfony UX Toolkit (dans le projet)", "Oui", "3.9.0"],
     ],
     [700, 4200, 2000, 2738]
   )
@@ -490,9 +492,57 @@ k.push(
   )
 );
 
-// ---------- 16. Éditeur ----------
+// ---------- 16. Tailwind et UX Toolkit ----------
 k.push(
-  H1("16. Éditeur de code et extensions utiles", true),
+  H1("16. Tailwind CSS v4 et Symfony UX Toolkit", true),
+  H2("À quoi ça sert"),
+  P("**Tailwind CSS** produit la feuille de style à partir des classes écrites dans les gabarits. **Symfony UX Toolkit** copie dans le projet des composants prêts à l'emploi (boutons, champs, alertes), ici ceux du kit « shadcn ». Ce sont des **bibliothèques du projet**, pas des logiciels Windows. Node.js n'est pas nécessaire."),
+  callout("Sur un autre PC :", "**ne refaites pas** les commandes ci-dessous. Tout est déjà dans Git ; il suffit de lancer `outils/poste/installer-projet.ps1`, qui télécharge les bibliothèques et compile la feuille de style.", C.ok),
+  H2("Installation (faite une seule fois, le 14/12/2026)"),
+  P("Dans le dossier du projet, dans cet ordre :"),
+  code([
+    "# 1. Tailwind CSS",
+    "composer require symfonycasts/tailwind-bundle",
+    "php bin/console tailwind:init",
+    "",
+    "# 2. Composants Twig, icônes et UX Toolkit",
+    "composer require symfony/ux-twig-component symfony/ux-icons tales-from-a-dev/twig-tailwind-extra twig/html-extra",
+    "composer require --dev symfony/ux-toolkit",
+    "",
+    "# 3. Styles utilisés par le kit shadcn",
+    "php bin/console importmap:require shadcn/dist/tailwind.css tw-animate-css/dist/tw-animate.css",
+    "",
+    "# 4. Composants (une commande par composant)",
+    "php bin/console ux:install button --kit=shadcn",
+    "php bin/console ux:install field --kit=shadcn",
+    "php bin/console ux:install input --kit=shadcn",
+    "php bin/console ux:install checkbox --kit=shadcn",
+    "php bin/console ux:install label --kit=shadcn",
+    "php bin/console ux:install alert --kit=shadcn",
+    "",
+    "# 5. Icônes copiées dans assets/icons",
+    "php bin/console ux:icons:import lucide:gem lucide:eye lucide:eye-off lucide:mail lucide:lock lucide:circle-alert lucide:shield-check lucide:check",
+    "",
+    "# 6. Compiler la feuille de style (plus de mémoire pour le 1er téléchargement)",
+    "php -d memory_limit=512M bin/console tailwind:build",
+  ], "PowerShell, dans C:\\samir\\Ali\\DEV\\Bijoux_Web"),
+  gap(),
+  P("Deux réglages manuels complètent ces commandes :"),
+  B("dans `config/bundles.php`, activer `TalesFromADevTwigExtraTailwindBundle` (il n'est pas activé automatiquement) ;"),
+  B("dans `assets/styles/app.css`, coller le thème donné par le fichier `INSTALL.md` du kit shadcn."),
+  H2("Au quotidien : deux terminaux"),
+  code([
+    "symfony serve                               # le serveur web",
+    "php bin/console tailwind:build --watch      # recompile le style à chaque modification",
+  ]),
+  H2("Vérification"),
+  code(["php bin/console lint:twig templates", "php bin/console tailwind:build"]),
+  attendu("`All … Twig files contain valid syntax`, puis `Done`.")
+);
+
+// ---------- 17. Éditeur ----------
+k.push(
+  H1("17. Éditeur de code et extensions utiles", true),
   P("Votre éditeur (Antigravity, compatible avec les extensions VS Code) devient bien plus efficace avec ces extensions, à chercher dans le panneau **Extensions** :"),
   table(
     ["Extension", "Apport"],
@@ -509,7 +559,26 @@ k.push(
 
 // ---------- 17. Dépannage ----------
 k.push(
-  H1("17. Dépannage : erreurs fréquentes", true),
+  H1("18. Dépannage : erreurs et solutions", true),
+  H2("18.1 Erreurs rencontrées sur ce projet"),
+  table(
+    ["Message ou symptôme", "Cause", "Solution"],
+    [
+      ["`could not find driver` lors d'une requête", "`.env.local` absent : Symfony utilise l'adresse **PostgreSQL** d'exemple de `.env`", "Créer `.env.local` (lancer `installer-projet.ps1`)"],
+      ["`Login failed for user 'root'`", "Adresse de la base sans identifiant : Symfony ajoute `root`", "Écrire `mssql://:@localhost/…` (les deux signes `:@`)"],
+      ["`Invalid character in variable name in \".env\"`", "Fichier enregistré avec un BOM (caractère invisible)", "Réenregistrer en **UTF-8 sans BOM**"],
+      ["`Allowed memory size of 134217728 bytes exhausted` pendant `tailwind:build`", "Le 1er lancement télécharge un programme d'environ 110 Mo, au-delà des 128 Mo de PHP", "`php -d memory_limit=512M bin/console tailwind:build`"],
+      ["`Unknown \"tailwind_classes\" filter`", "Bundle Twig Tailwind installé mais non activé", "L'ajouter dans `config/bundles.php` (section 16)"],
+      ["`symfony server:start -d` : fichier `.log` utilisé par un autre processus", "Fichier journal verrouillé en mode arrière-plan ; cause exacte non identifiée", "Utiliser `symfony serve` (vérifié : fonctionne)"],
+      ["Une nouvelle classe CSS ne fait rien", "La feuille de style n'a pas été recompilée", "Lancer `tailwind:build`, ou le laisser en `--watch`"],
+      ["Connexion refusée sur `localhost,1433`", "Le port force TCP/IP, désactivé", "Écrire `localhost` sans port"],
+      ["Accents illisibles dans un script `.ps1`", "Windows PowerShell 5.1 attend un BOM pour les scripts", "Enregistrer les `.ps1` en **UTF-8 avec BOM**"],
+      ["PHP installé par `winget` inutilisable avec nos pilotes", "Le paquet installe la variante **TS**", "Prendre le zip **NTS** sur windows.php.net (section 4)"],
+    ],
+    [3300, 3100, 3238]
+  ),
+  gap(),
+  H2("18.2 Autres erreurs fréquentes"),
   table(
     ["Symptôme", "Cause probable", "Solution"],
     [
@@ -540,6 +609,8 @@ k.push(
       ["Symfony CLI", "5.15.1", "Scoop — `C:\\Users\\samir\\scoop\\shims`"],
       ["Git", "2.49.0", "`C:\\Program Files\\Git`"],
       ["Node.js / npm", "24.20.0 / 11.19.0", "`C:\\Program Files\\nodejs`"],
+      ["Tailwind CSS", "4.3.5 (bundle 1.0.0)", "Programme dans `var/tailwind/`, téléchargé automatiquement"],
+      ["Symfony UX", "Toolkit 3.9.0, Twig Component 3.9.0, Icons 3.9.0", "Composants dans `templates/components/`"],
       ["SQL Server", "2025 — 17.0.1165.4 Enterprise Developer", "Instance `MSSQLSERVER`, classement `French_CI_AS`, mode mixte"],
       ["Protocoles SQL Server", "Mémoire partagée : actif — Canaux nommés et TCP/IP : inactifs", "Suffisant en local ; port 1433 déjà préconfiguré si TCP/IP est activé un jour"],
       ["SSMS", "22.12.1", "—"],

@@ -36,6 +36,11 @@ Invoke-Etape 'Bibliothèques PHP (composer install, versions exactes de composer
 Invoke-Etape 'Bibliothèques JavaScript (importmap:install)' {
     php bin/console importmap:install
 }
+Invoke-Etape 'Feuille de style (Tailwind CSS v4)' {
+    # La première fois, le programme Tailwind (environ 110 Mo) est téléchargé par PHP :
+    # la limite de 128 Mo de php.ini ne suffit pas, d'où memory_limit=512M.
+    php -d memory_limit=512M bin/console tailwind:build
+}
 Invoke-Etape 'Vidage du cache Symfony' {
     php bin/console cache:clear
 }
@@ -52,11 +57,13 @@ if (-not (Test-Path $envLocal)) {
     [IO.File]::WriteAllText($envLocal, $contenu, (New-Object System.Text.UTF8Encoding($false)))
 }
 
+Invoke-Etape 'Colonnes de connexion web dans UTILISATEUR (sans effet si déjà présentes)' {
+    sqlcmd -S localhost -E -C -b -i outils\sql\01_colonnes_connexion_web.sql
+}
 Invoke-Etape 'Test de connexion à la base BIJOUX' {
     php bin/console dbal:run-sql "SELECT COUNT(*) AS nb_articles FROM ARTICLE"
 }
 
-# Étape à venir : compilation Tailwind.
 # La base BIJOUX est partagée avec VFP : aucune migration Doctrine ne doit y être lancée.
 
 Write-Host ''

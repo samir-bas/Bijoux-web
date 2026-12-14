@@ -1,0 +1,27 @@
+{% set champ = champ|default('h-12 rounded-xl') %}
+{% set bouton = bouton|default('h-12 rounded-xl bg-night text-white') %}
+{% set libelle = libelle|default('') %}
+<form class="flex flex-col gap-5">
+    <div class="space-y-2">
+        <label for="e{{ id }}" class="text-sm font-medium {{ libelle }}">Adresse e-mail</label>
+        <div class="relative">
+            <twig:ux:icon name="lucide:mail" class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 opacity-50" />
+            <twig:Input id="e{{ id }}" type="email" placeholder="prenom.nom@exemple.fr" class="{{ champ }} pl-11" />
+        </div>
+    </div>
+    <div class="space-y-2">
+        <label for="p{{ id }}" class="text-sm font-medium {{ libelle }}">Mot de passe</label>
+        <div class="relative">
+            <twig:ux:icon name="lucide:lock" class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 opacity-50" />
+            <twig:Input id="p{{ id }}" type="password" placeholder="••••••••••" class="{{ champ }} px-11" />
+            <twig:ux:icon name="lucide:eye" class="absolute top-1/2 right-4 size-4 -translate-y-1/2 opacity-50" />
+        </div>
+    </div>
+    <label class="flex items-center gap-2 text-sm opacity-70 {{ libelle }}">
+        <twig:Checkbox /> Rester connecté pendant 7 jours
+    </label>
+    <button type="button" class="flex w-full items-center justify-center gap-2 text-base font-medium shadow-lg {{ bouton }}">
+        Se connecter <twig:ux:icon name="lucide:arrow-right" class="size-4" />
+    </button>
+    <p class="text-center text-sm opacity-60 {{ libelle }}">Mot de passe oublié ? Contactez votre administrateur.</p>
+</form>

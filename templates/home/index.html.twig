@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil — Bijoux{% endblock %}
+
+{% block body %}
+<header class="flex items-center justify-between border-b px-6 py-4">
+    <div class="flex items-center gap-2.5">
+        <span class="flex size-9 items-center justify-center rounded-lg bg-night text-gold">
+            <twig:ux:icon name="lucide:gem" class="size-5" />
+        </span>
+        <span class="font-display text-xl tracking-wide">Bijoux</span>
+    </div>
+    <twig:Button as="a" variant="outline" href="{{ logout_path() }}" data-turbo="false">Se déconnecter</twig:Button>
+</header>
+
+<main class="p-6 md:p-10">
+    <h1 class="text-3xl font-semibold tracking-tight">Bonjour {{ app.user.nom }}</h1>
+    <p class="mt-2 text-muted-foreground">Vous êtes connecté. Le menu de l'application arrivera à la prochaine étape.</p>
+</main>
+{% endblock %}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bijoux : choisir l'écran de connexion</title>
+<style>
+  body { font-family: "Segoe UI", sans-serif; background: #f4f4f5; color: #18181b; margin: 0; padding: 32px 20px 64px; }
+  main { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 40px 0 4px; }
+  p { margin: 0 0 12px; color: #52525b; }
+  nav a { display: inline-block; margin: 8px 8px 0 0; padding: 8px 16px; background: #111827; color: #fff; border-radius: 8px; text-decoration: none; }
+  img { max-width: 100%; height: auto; border: 1px solid #d4d4d8; border-radius: 12px; display: block; box-shadow: 0 8px 24px rgb(0 0 0 / .08); }
+  .duo { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+  .duo figure:first-child { flex: 3 1 480px; margin: 0; }
+  .duo figure:last-child { flex: 1 1 180px; max-width: 260px; margin: 0; }
+  .anciens { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .anciens figure { margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Écran retenu : D (Joaillier)</h1>
+  <p>Cliquez sur une image pour la voir en taille réelle.</p>
+  <nav><a href="#g">G : Éclat (recommandé)</a><a href="#f">F : Nuit</a><a href="#h">H : Sobre</a></nav>
+
+  <h2 id="g">G : Éclat (recommandé)</h2>
+  <p>Structure inspirée de Stripe, rubans or et or rose.</p>
+  <a href="ecran-G.png"><img src="ecran-G.png" alt="Écran G, carte de connexion sur fond ivoire avec rubans dorés"></a>
+
+  <h2 id="f">F : Nuit</h2>
+  <p>Inspiré de Shopify, plus solennel.</p>
+  <a href="ecran-F.png"><img src="ecran-F.png" alt="Écran F, carte blanche sur fond bleu nuit"></a>
+
+  <h2 id="h">H : Sobre</h2>
+  <p>Dans l'esprit de Linear et GitHub, le plus discret.</p>
+  <a href="ecran-H.png"><img src="ecran-H.png" alt="Écran H, formulaire centré sans carte sur fond clair"></a>
+
+  <h2>Les états de l'écran G : erreur et téléphone</h2>
+  <div class="duo">
+    <figure><a href="ecran-G-erreur.png"><img src="ecran-G-erreur.png" alt="Écran G avec un message d'erreur"></a></figure>
+    <figure><a href="ecran-G-mobile.png"><img src="ecran-G-mobile.png" alt="Écran G sur téléphone"></a></figure>
+  </div>
+
+  <h2>Premières propositions (A à E), pour comparaison</h2>
+  <p>Faites avant l'étude des applications de référence.</p>
+  <div class="anciens">
+    <figure><p>A : Atelier</p><a href="ecran-A.png"><img src="ecran-A.png" alt="Écran A"></a></figure>
+    <figure><p>B : Écrin</p><a href="ecran-B.png"><img src="ecran-B.png" alt="Écran B"></a></figure>
+    <figure><p>C : Épuré</p><a href="ecran-C.png"><img src="ecran-C.png" alt="Écran C"></a></figure>
+    <figure><p>D : Joaillier</p><a href="ecran-D.png"><img src="ecran-D.png" alt="Écran D"></a></figure>
+    <figure><p>E : Coffret</p><a href="ecran-E.png"><img src="ecran-E.png" alt="Écran E"></a></figure>
+  </div>
+</main>
+</body>
+</html>

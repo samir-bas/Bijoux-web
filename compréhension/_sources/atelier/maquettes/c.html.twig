@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<div class="flex min-h-screen flex-col bg-white bg-[radial-gradient(#d4d4d8_1px,transparent_1px)] bg-[size:22px_22px]">
+    <header class="flex items-center justify-between border-b bg-white px-8 py-4">
+        <span class="flex items-center gap-2 font-semibold"><twig:ux:icon name="lucide:gem" class="size-5 text-gold" /> Bijoux</span>
+        <span class="flex items-center gap-2 text-sm text-muted-foreground"><twig:ux:icon name="lucide:shield-check" class="size-4" /> Connexion sécurisée</span>
+    </header>
+    <main class="flex flex-1 items-center justify-center p-6">
+        <div class="w-full max-w-sm">
+            <h1 class="mb-2 text-center text-4xl font-semibold tracking-tight">Connexion</h1>
+            <p class="mb-8 text-center text-muted-foreground">Accédez à votre boutique</p>
+            <div class="rounded-2xl border bg-white p-8 shadow-xl shadow-zinc-200/70">
+                {{ include('maquettes/_form.html.twig', { id: 'c', champ: 'h-11 rounded-lg', bouton: 'h-11 rounded-lg bg-zinc-900 text-white' }) }}
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

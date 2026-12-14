@@ -1,0 +1,121 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion — Bijoux{% endblock %}
+
+{% block body %}
+<div class="grid min-h-screen lg:grid-cols-2">
+
+    {# ---------- Formulaire ---------- #}
+    <main class="flex flex-col gap-4 p-6 md:p-10">
+        <div class="flex items-center gap-2.5 font-medium">
+            <span class="flex size-9 items-center justify-center rounded-lg bg-night text-gold">
+                <twig:ux:icon name="lucide:gem" class="size-5" />
+            </span>
+            <span class="font-display text-xl tracking-wide">Bijoux</span>
+        </div>
+
+        <div class="flex flex-1 items-center justify-center">
+            <form method="post" action="{{ path('app_login') }}" class="flex w-full max-w-sm flex-col gap-6">
+                <div class="flex flex-col gap-2">
+                    <h1 class="text-3xl font-semibold tracking-tight">Bienvenue</h1>
+                    <p class="text-sm text-muted-foreground">Connectez-vous pour accéder à votre espace.</p>
+                </div>
+
+                {% if error %}
+                    <twig:Alert variant="destructive" id="login-error">
+                        <twig:ux:icon name="lucide:circle-alert" />
+                        <twig:Alert:Title>Connexion impossible</twig:Alert:Title>
+                        <twig:Alert:Description>{{ error.messageKey|trans(error.messageData, 'security') }}</twig:Alert:Description>
+                    </twig:Alert>
+                {% endif %}
+
+                <twig:Field:Group>
+                    <twig:Field>
+                        <twig:Field:Label for="username">Adresse e-mail</twig:Field:Label>
+                        <div class="relative">
+                            <twig:ux:icon name="lucide:mail" class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+                            <twig:Input
+                                id="username"
+                                name="_username"
+                                type="email"
+                                value="{{ last_username }}"
+                                placeholder="prenom.nom@exemple.fr"
+                                autocomplete="username"
+                                required
+                                autofocus
+                                class="h-11 pl-10"
+                            />
+                        </div>
+                    </twig:Field>
+
+                    <twig:Field>
+                        <twig:Field:Label for="password">Mot de passe</twig:Field:Label>
+                        <div class="relative" data-controller="password-visibility">
+                            <twig:ux:icon name="lucide:lock" class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+                            <twig:Input
+                                id="password"
+                                name="_password"
+                                type="password"
+                                autocomplete="current-password"
+                                required
+                                class="h-11 px-10"
+                                data-password-visibility-target="input"
+                            />
+                            <button
+                                type="button"
+                                class="absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                                aria-label="Afficher le mot de passe"
+                                aria-pressed="false"
+                                data-password-visibility-target="button"
+                                data-action="password-visibility#toggle"
+                            >
+                                <span data-password-visibility-target="show"><twig:ux:icon name="lucide:eye" class="size-4" /></span>
+                                <span data-password-visibility-target="hide" class="hidden"><twig:ux:icon name="lucide:eye-off" class="size-4" /></span>
+                            </button>
+                        </div>
+                    </twig:Field>
+
+                    <twig:Field orientation="horizontal">
+                        <twig:Checkbox id="remember_me" name="_remember_me" />
+                        <twig:Field:Label for="remember_me" class="font-normal">Rester connecté pendant 7 jours</twig:Field:Label>
+                    </twig:Field>
+
+                    <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+                    <twig:Button type="submit" class="h-11 w-full bg-night text-white hover:bg-night/90">
+                        Se connecter
+                    </twig:Button>
+                </twig:Field:Group>
+
+                <p class="text-center text-sm text-muted-foreground">
+                    Mot de passe oublié ? Contactez votre administrateur.
+                </p>
+            </form>
+        </div>
+
+        <p class="text-xs text-muted-foreground">© {{ 'now'|date('Y') }} Bijoux — Accès réservé au personnel.</p>
+    </main>
+
+    {# ---------- Panneau de marque (grands écrans) ---------- #}
+    <aside class="relative hidden overflow-hidden bg-night text-white lg:flex lg:flex-col lg:justify-center lg:p-16">
+        <div class="pointer-events-none absolute -top-40 -right-40 size-[36rem] rounded-full bg-gold/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-52 -left-32 size-[30rem] rounded-full bg-gold/10 blur-3xl"></div>
+        <twig:ux:icon name="lucide:gem" class="pointer-events-none absolute -right-20 -bottom-16 size-[28rem] text-white/[0.04]" />
+
+        <div class="relative max-w-md">
+            <span class="mb-8 block h-px w-16 bg-gold"></span>
+            <p class="font-display text-4xl leading-tight">
+                Votre bijouterie,<br>
+                <span class="text-gold">en un seul endroit.</span>
+            </p>
+            <p class="mt-6 text-base leading-relaxed text-white/70">
+                Ventes, stock et coffre : l'essentiel de votre activité, réuni dans une application claire et rapide.
+            </p>
+            <p class="mt-12 flex items-center gap-2.5 text-sm text-white/60">
+                <twig:ux:icon name="lucide:shield-check" class="size-4 text-gold" />
+                Accès protégé par identifiant personnel
+            </p>
+        </div>
+    </aside>
+</div>
+{% endblock %}

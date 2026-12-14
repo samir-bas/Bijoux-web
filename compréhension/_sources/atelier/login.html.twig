@@ -1,0 +1,128 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion — Bijoux{% endblock %}
+
+{% block body %}
+{% set champ = 'h-12 rounded-none border-0 border-b border-[#14100c]/25 bg-transparent pl-11 focus-visible:border-b-2 focus-visible:border-gold focus-visible:ring-0 aria-invalid:ring-0' %}
+
+{# [A] ---------- La page : deux colonnes à partir de 1024 px ---------- #}
+<div class="grid min-h-screen bg-[#faf6ee] lg:grid-cols-[1.15fr_1fr]">
+
+    {# [B] ---------- L'écrin : panneau sombre (grands écrans seulement) ---------- #}
+    <aside class="relative hidden flex-col items-center justify-center overflow-hidden bg-[#14100c] p-16 text-center text-[#f6e7bd] lg:flex">
+
+        {# [C] Halo de lumière derrière le diamant #}
+        <div class="pointer-events-none absolute size-[40rem] rounded-full bg-gold/15 blur-3xl"></div>
+
+        {# [D] Le diamant #}
+        {{ include('security/_diamant.html.twig', { classe: 'relative w-80 drop-shadow-[0_30px_60px_rgba(214,179,90,0.35)] animate-in fade-in zoom-in-95 duration-1000' }) }}
+
+        {# [E] La signature #}
+        <p class="relative mt-12 font-display text-5xl italic">L’éclat du détail</p>
+        <p class="relative mt-4 text-sm tracking-[0.4em] uppercase opacity-60">Maison de joaillerie</p>
+    </aside>
+
+    {# [F] ---------- Colonne du formulaire : en-tête ---------- #}
+    <main class="flex items-center justify-center p-6 sm:p-12">
+        <div class="w-full max-w-sm animate-in fade-in slide-in-from-bottom-4 duration-700">
+            {{ include('security/_diamant.html.twig', { classe: 'mb-6 w-16 lg:hidden' }) }}
+            <p class="mb-3 text-xs tracking-[0.35em] text-[#7f6328] uppercase">Bijoux</p>
+            <h1 class="mb-2 font-display text-4xl">Identifiez-vous</h1>
+            <p class="mb-10 text-muted-foreground">Votre espace de travail vous attend.</p>
+
+            {# [G] Message d'erreur #}
+            {% if error %}
+                <twig:Alert variant="destructive" class="mb-6 rounded-none border-0 border-l-2 border-destructive bg-red-50">
+                    <twig:ux:icon name="lucide:circle-alert" />
+                    <twig:Alert:Title>Connexion impossible</twig:Alert:Title>
+                    <twig:Alert:Description>{{ error.messageKey|trans(error.messageData, 'security') }}</twig:Alert:Description>
+                </twig:Alert>
+            {% endif %}
+
+            {# [H] La balise form #}
+            <form method="post" action="{{ path('app_login') }}"
+                  data-controller="submit-state"
+                  data-action="submit->submit-state#start">
+                <twig:Field:Group class="gap-5">
+
+                    {# [I] Champ e-mail #}
+                    <twig:Field>
+                        <twig:Field:Label for="username">Adresse e-mail</twig:Field:Label>
+                        <div class="group relative">
+                            <twig:ux:icon name="lucide:mail" class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-[#7f6328]" />
+                            <twig:Input
+                                id="username"
+                                name="_username"
+                                type="email"
+                                value="{{ last_username }}"
+                                placeholder="prenom.nom@exemple.fr"
+                                autocomplete="username"
+                                required
+                                :autofocus="not error"
+                                aria-invalid="{{ error ? 'true' : 'false' }}"
+                                class="{{ champ }}"
+                            />
+                        </div>
+                    </twig:Field>
+
+                    {# [J] Champ mot de passe #}
+                    <twig:Field>
+                        <twig:Field:Label for="password">Mot de passe</twig:Field:Label>
+                        <div data-controller="password-visibility caps-lock">
+                            <div class="group relative">
+                                <twig:ux:icon name="lucide:lock" class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-[#7f6328]" />
+                                <twig:Input
+                                    id="password"
+                                    name="_password"
+                                    type="password"
+                                    autocomplete="current-password"
+                                    required
+                                    :autofocus="error is not null"
+                                    class="{{ champ }} pr-11"
+                                    data-password-visibility-target="input"
+                                    data-action="keydown->caps-lock#check keyup->caps-lock#check blur->caps-lock#hide"
+                                />
+                                <button type="button"
+                                    class="absolute top-1/2 right-2 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-gold/50"
+                                    aria-label="Afficher le mot de passe"
+                                    aria-pressed="false"
+                                    data-password-visibility-target="button"
+                                    data-action="password-visibility#toggle">
+                                    <span data-password-visibility-target="show"><twig:ux:icon name="lucide:eye" class="size-4" /></span>
+                                    <span data-password-visibility-target="hide" class="hidden"><twig:ux:icon name="lucide:eye-off" class="size-4" /></span>
+                                </button>
+                            </div>
+                            <p class="mt-2 hidden items-center gap-1.5 text-xs font-medium text-amber-700 [&:not(.hidden)]:flex" role="status" data-caps-lock-target="warning">
+                                <twig:ux:icon name="lucide:triangle-alert" class="size-3.5" />
+                                La touche Verr. Maj est activée
+                            </p>
+                        </div>
+                    </twig:Field>
+
+                    {# [K] Rester connecté #}
+                    <twig:Field orientation="horizontal">
+                        <twig:Checkbox id="remember_me" name="_remember_me" class="border-[#14100c]/40" />
+                        <twig:Field:Label for="remember_me" class="font-normal text-muted-foreground">Rester connecté pendant 7 jours</twig:Field:Label>
+                    </twig:Field>
+
+                    {# [L] Protection CSRF #}
+                    <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+                    {# [M] Bouton, aide et fermeture des balises #}
+                    <twig:Button type="submit" class="group/btn h-13 w-full cursor-pointer rounded-none bg-[#14100c] text-sm tracking-widest text-[#f6e7bd] uppercase shadow-lg transition-colors hover:bg-[#2a2118] disabled:opacity-80" data-submit-state-target="button">
+                        <span data-submit-state-target="spinner" class="hidden">
+                            <twig:ux:icon name="lucide:loader-circle" class="size-4 animate-spin" />
+                        </span>
+                        <span data-submit-state-target="label">Se connecter</span>
+                        <span data-submit-state-target="arrow" class="transition-transform group-hover/btn:translate-x-1">
+                            <twig:ux:icon name="lucide:arrow-right" class="size-4" />
+                        </span>
+                    </twig:Button>
+                </twig:Field:Group>
+            </form>
+
+            <p class="mt-6 text-center text-sm text-muted-foreground">Mot de passe oublié ? Contactez votre administrateur.</p>
+        </div>
+    </main>
+</div>
+{% endblock %}

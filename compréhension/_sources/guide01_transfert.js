@@ -73,6 +73,7 @@ k.push(
       ["`var/` (cache, journaux)", "**Reconstruit** automatiquement", "Sans objet (fichiers temporaires)"],
       ["`.env.local` (connexion à la base)", "**Créé par** `installer-projet.ps1`, jamais dans Git", "Connexion avec le compte Windows (étape 3)"],
       ["Base BIJOUX (structure et données)", "**Sauvegarde / restauration** SQL Server", "Fichier .bak de la base existante"],
+      ["Colonnes de connexion web (UTILISATEUR)", "**Créées par** `installer-projet.ps1`", "`outils/sql/01_colonnes_connexion_web.sql`"],
       ["Outils du poste", "**installer-poste.ps1**", "Versions + empreintes de versions.json"],
     ],
     [3000, 3500, 3138]

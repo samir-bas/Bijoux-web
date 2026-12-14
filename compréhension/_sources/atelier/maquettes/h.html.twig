@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+{% block title %}Connexion — Bijoux{% endblock %}
+{% block body %}
+<div class="flex min-h-screen flex-col bg-[#fbfaf8] px-4 py-6">
+    <main class="flex flex-1 items-center justify-center">
+        <div class="w-full max-w-[22rem] text-center">
+            <span class="mx-auto flex size-12 items-center justify-center rounded-xl bg-night text-gold"><twig:ux:icon name="lucide:gem" class="size-6" /></span>
+            <h1 class="mt-5 mb-8 text-2xl font-semibold tracking-tight text-stone-900">Connexion à Bijoux</h1>
+            <div class="text-left">{{ include('maquettes/_carte.html.twig') }}</div>
+            <p class="mt-7 text-sm text-stone-600">Mot de passe oublié ? Voyez avec votre administrateur.</p>
+        </div>
+    </main>
+    <footer class="text-center text-xs text-stone-500">© {{ 'now'|date('Y') }} Bijoux · Accès réservé au personnel</footer>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<div class="relative flex min-h-screen items-center justify-center overflow-hidden bg-night p-6 text-white">
+    <div class="absolute -top-64 left-1/2 size-[48rem] -translate-x-1/2 rounded-full bg-gold/25 blur-3xl"></div>
+    <div class="relative w-full max-w-md">
+        <div class="mb-8 text-center">
+            <span class="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl border border-gold/40 bg-gold/10 text-gold">
+                <twig:ux:icon name="lucide:gem" class="size-7" />
+            </span>
+            <h1 class="font-display text-3xl">Bijoux</h1>
+            <p class="mt-1 text-xs tracking-[0.35em] text-gold uppercase">Espace réservé</p>
+        </div>
+        <div class="rounded-3xl border border-white/10 bg-white/[0.06] p-9 shadow-2xl backdrop-blur-xl">
+            {{ include('maquettes/_form.html.twig', { id: 'b', champ: 'h-12 rounded-xl border-white/15 bg-white/5 text-white placeholder:text-white/35', bouton: 'h-12 rounded-xl bg-gold text-night' }) }}
+        </div>
+        <p class="mt-8 text-center text-xs text-white/40">© 2026 Bijoux — Accès réservé au personnel.</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{# Formulaire commun : structure relevée sur les pages de connexion de référence #}
+{% set champ = 'h-11 rounded-lg border-stone-300 bg-white px-3.5 text-[15px] focus-visible:border-gold focus-visible:ring-gold/30' %}
+{% if erreur %}
+    <div role="alert" class="mb-5 flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-3.5 py-3 text-sm text-red-800">
+        <twig:ux:icon name="lucide:circle-alert" class="mt-0.5 size-4 shrink-0" />
+        <span>Adresse e-mail ou mot de passe incorrect.</span>
+    </div>
+{% endif %}
+<form method="post" action="{{ path('app_login') }}" class="space-y-5" data-controller="submit-state" data-action="submit->submit-state#start">
+    <div class="space-y-1.5">
+        <label for="username" class="block text-sm font-medium text-stone-800">Adresse e-mail</label>
+        <twig:Input id="username" name="_username" type="email" autocomplete="username" value="{{ erreur ? 'prenom.nom@exemple.fr' : '' }}" required :autofocus="not erreur" aria-invalid="{{ erreur ? 'true' : 'false' }}" class="{{ champ }}" />
+    </div>
+    <div class="space-y-1.5" data-controller="password-visibility caps-lock">
+        <label for="password" class="block text-sm font-medium text-stone-800">Mot de passe</label>
+        <div class="relative">
+            <twig:Input id="password" name="_password" type="password" autocomplete="current-password" required :autofocus="erreur" class="{{ champ }} pr-11" data-password-visibility-target="input" data-action="keydown->caps-lock#check keyup->caps-lock#check blur->caps-lock#hide" />
+            <button type="button" class="absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-stone-500 outline-none hover:bg-stone-100 hover:text-stone-900 focus-visible:ring-3 focus-visible:ring-gold/40" aria-label="Afficher le mot de passe" aria-pressed="false" data-password-visibility-target="button" data-action="password-visibility#toggle">
+                <span data-password-visibility-target="show"><twig:ux:icon name="lucide:eye" class="size-4" /></span>
+                <span data-password-visibility-target="hide" class="hidden"><twig:ux:icon name="lucide:eye-off" class="size-4" /></span>
+            </button>
+        </div>
+        <p class="hidden items-center gap-1.5 text-xs font-medium text-amber-700 [&:not(.hidden)]:flex" role="status" data-caps-lock-target="warning">
+            <twig:ux:icon name="lucide:triangle-alert" class="size-3.5" /> La touche Verr. Maj est activée
+        </p>
+    </div>
+    <label class="flex items-center gap-2.5 text-sm text-stone-600">
+        <twig:Checkbox name="_remember_me" class="border-stone-400" /> Rester connecté pendant 7 jours
+    </label>
+    <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+    <button type="submit" data-submit-state-target="button" class="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-night text-[15px] font-semibold text-white shadow-sm outline-none transition hover:bg-night/90 focus-visible:ring-3 focus-visible:ring-gold/50 disabled:opacity-70">
+        <span data-submit-state-target="spinner" class="hidden"><twig:ux:icon name="lucide:loader-circle" class="size-4 animate-spin" /></span>
+        <span data-submit-state-target="label">Se connecter</span>
+        <span data-submit-state-target="arrow" class="hidden"></span>
+    </button>
+</form>
