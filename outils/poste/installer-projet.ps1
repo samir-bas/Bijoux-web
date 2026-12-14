@@ -40,13 +40,24 @@ Invoke-Etape 'Vidage du cache Symfony' {
     php bin/console cache:clear
 }
 
-# Étapes à venir : création de la base, migrations Doctrine, compilation Tailwind.
-
-if (-not (Test-Path (Join-Path $racine '.env.local'))) {
+# Accès à la base : SQL Server local, compte Windows (aucun mot de passe).
+# Un .env.local existant n'est jamais modifié.
+$envLocal = Join-Path $racine '.env.local'
+if (-not (Test-Path $envLocal)) {
     Write-Host ''
-    Write-Host "Note : aucun fichier .env.local. C'est normal tant que la base n'est pas configurée (étape 3)." -ForegroundColor DarkYellow
-    Write-Host "Ce fichier contient les mots de passe : il n'est jamais versionné et doit être recréé sur chaque poste." -ForegroundColor DarkYellow
+    Write-Host '==> Création de .env.local (connexion à la base BIJOUX)' -ForegroundColor Cyan
+    $contenu = "# Acces a la base SQL Server locale avec le compte Windows (aucun mot de passe)`n" +
+        "DATABASE_URL=`"mssql://:@localhost/BIJOUX?serverVersion=17.0&driverOptions[TrustServerCertificate]=1`"`n"
+    # UTF-8 sans BOM : Symfony refuse un fichier .env qui commence par un BOM
+    [IO.File]::WriteAllText($envLocal, $contenu, (New-Object System.Text.UTF8Encoding($false)))
 }
+
+Invoke-Etape 'Test de connexion à la base BIJOUX' {
+    php bin/console dbal:run-sql "SELECT COUNT(*) AS nb_articles FROM ARTICLE"
+}
+
+# Étape à venir : compilation Tailwind.
+# La base BIJOUX est partagée avec VFP : aucune migration Doctrine ne doit y être lancée.
 
 Write-Host ''
 Write-Host 'Projet prêt.' -ForegroundColor Green

@@ -71,9 +71,8 @@ k.push(
       ["`vendor/` (bibliothèques PHP)", "**Reconstruit** par `composer install`", "`composer.lock` fige chaque version"],
       ["`assets/vendor/` (bibliothèques JS)", "**Reconstruit** par `importmap:install`", "`importmap.php` fige chaque version"],
       ["`var/` (cache, journaux)", "**Reconstruit** automatiquement", "Sans objet (fichiers temporaires)"],
-      ["`.env.local` (mots de passe)", "**Recréé à la main**, jamais dans Git", "Modèle documenté à l'étape 3"],
-      ["Structure de la base", "**Migrations Doctrine** (étape 3)", "Fichiers de migration versionnés"],
-      ["Données de la base", "**Sauvegarde / restauration** SQL Server", "Fichier .bak"],
+      ["`.env.local` (connexion à la base)", "**Créé par** `installer-projet.ps1`, jamais dans Git", "Connexion avec le compte Windows (étape 3)"],
+      ["Base BIJOUX (structure et données)", "**Sauvegarde / restauration** SQL Server", "Fichier .bak de la base existante"],
       ["Outils du poste", "**installer-poste.ps1**", "Versions + empreintes de versions.json"],
     ],
     [3000, 3500, 3138]
@@ -190,7 +189,7 @@ k.push(
   P("**Critère d'acceptation : « POSTE CONFORME … 0 écart ».** Tant qu'il reste un écart en rouge, on corrige avant d'aller plus loin."),
   H3("Étape 6 — Préparer le projet (terminal normal)"),
   code(["powershell -ExecutionPolicy Bypass -File outils\\poste\\installer-projet.ps1"]),
-  attendu_("« Projet prêt. » Les étapes liées à la base de données (fichier `.env.local`, migrations, restauration des données) s'ajouteront à ce script au fil du projet.")
+  attendu_("« Projet prêt. » La base `BIJOUX` doit d'abord être restaurée sur le SQL Server du nouveau PC, et votre compte Windows doit y avoir accès. Le script crée `.env.local` et teste la connexion.")
 );
 function attendu_(t) { return P("**Résultat attendu :** " + t); }
 
